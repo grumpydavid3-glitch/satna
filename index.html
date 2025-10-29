@@ -1,0 +1,583 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Satna Project: Python Protocol Initialization&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Load Tailwind CSS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Custom Font and Variables for Cyberpunk Theme */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--neon-color: #00ffff; /* Electric Cyan */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--dark-bg: #0d1117; /* Deep Navy/Black */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--scanline-color: rgba(0, 0, 0, 0.15);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Set the digital font for the whole app */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'VT323', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--dark-bg);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #d1d5db; /* Light Gray text */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-font-smoothing: antialiased;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-moz-osx-font-smoothing: grayscale;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Neon Glow Effect */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.neon-glow {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 5px var(--neon-color), 0 0 10px var(--neon-color), 0 0 20px rgba(0, 255, 255, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid var(--neon-color);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.neon-glow:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 8px var(--neon-color), 0 0 15px var(--neon-color), 0 0 30px rgba(0, 255, 255, 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(1.01);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Neon Text Effect */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.neon-text {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--neon-color);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-shadow: 0 0 5px var(--neon-color), 0 0 10px rgba(0, 255, 255, 0.8);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* CRT Screen Effect - Scanlines &amp; Flicker */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.crt-screen {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none; /* Allows interaction beneath the overlay */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 100; /* Ensure it's on top of everything */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.crt-screen::before {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content: " ";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>right: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(</p>
+<p class="p1"><span class="Apple-converted-space">                </span>to bottom,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>transparent 50%,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>var(--scanline-color) 50%</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-size: 100% 4px; /* Adjust for line thickness */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: scanline 8s linear infinite;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.crt-screen::after {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content: " ";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>right: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(18, 16, 16, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>mix-blend-mode: color-dodge;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: flicker 0.15s infinite;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes scanline {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { background-position: 0 0; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { background-position: 0 100%; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes flicker {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0%, 100% { opacity: 0.1; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>50% { opacity: 0.2; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Terminal specific styling */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#terminal-output {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: calc(100% - 3rem); /* Full height minus input field */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>white-space: pre-wrap;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Hide scrollbar for a cleaner look */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.hide-scrollbar::-webkit-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.hide-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-ms-overflow-style: none; /* IE and Edge */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scrollbar-width: none; /* Firefox */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Input field styling */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.terminal-input {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--neon-color);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>caret-color: var(--neon-color);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-left: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* FIX: Added rule to wrap long text in the lesson content &lt;pre&gt; tags */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#lesson-description pre {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>white-space: pre-wrap; /* Wrap text */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>word-break: break-word; /* Break long words */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CRT Screen Overlay --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="crt-screen"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Main Application Container --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="app" class="min-h-screen p-4 md:p-8 relative"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- 1. LOGIN SCREEN --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="login-screen" class="flex items-center justify-center min-h-screen transition-opacity duration-1000"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="w-full max-w-sm p-6 rounded-lg neon-glow bg-gray-900/50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h1 class="text-3xl text-center mb-6 neon-text"&gt;:: SATNA PROTOCOL INITIALIZATION ::&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="username" placeholder="USER ID (Alias)" class="w-full p-3 rounded bg-gray-800 border-b-2 border-neon-color focus:ring-0 focus:border-cyan-500 neon-text terminal-input"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="password" id="password" placeholder="ACCESS KEY (Password)" class="w-full p-3 rounded bg-gray-800 border-b-2 border-neon-color focus:ring-0 focus:border-cyan-500 neon-text terminal-input"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="login-btn" class="w-full p-3 mt-6 rounded neon-glow bg-cyan-800/20 hover:bg-cyan-700/30 text-white uppercase tracking-widest transition-colors duration-200" onclick="simulateLogin()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="neon-text"&gt;HACK_INITIATE // ACCESS_GRID&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-xs text-center mt-8 text-gray-500/80"&gt;Developed by &lt;span class="neon-text font-bold"&gt;CrypticCoil&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- 2. LOADING SEQUENCE --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="loading-screen" class="hidden flex items-center justify-center min-h-screen flex-col transition-opacity duration-1000"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;pre id="boot-log" class="text-xs md:text-sm neon-text mb-8 w-full max-w-4xl text-left bg-gray-900/50 p-6 rounded-lg neon-glow overflow-auto h-64 hide-scrollbar"&gt;&lt;/pre&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="w-full max-w-md h-4 bg-gray-700 rounded-full neon-glow p-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="loading-bar" class="h-full rounded-full bg-neon-color transition-all duration-500" style="width: 0;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="loading-text" class="mt-4 neon-text text-lg"&gt;System Status: Awaiting Protocol.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- 3. MAIN DASHBOARD (THE HUB) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="dashboard" class="hidden min-h-screen pt-4 pb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;header class="mb-4 p-2 rounded-lg neon-glow bg-gray-900/50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h1 class="text-3xl neon-text text-center"&gt;SATNA PROJECT // CODEGRID V2.1&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 md:grid-cols-3 gap-6"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- LEFT SIDEBAR: Modules &amp; Projects --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="md:col-span-1 space-y-6"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Progress Tracker --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-4 rounded-lg neon-glow bg-gray-900/50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-xl neon-text mb-2"&gt;:: PROGRESS TRACKER ::&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full h-3 bg-gray-700 rounded-full p-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div id="progress-bar-main" class="h-full rounded-full bg-neon-color transition-all duration-500" style="width: 0;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p id="progress-text" class="text-sm mt-2 text-white"&gt;0/60 Units Completed&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Module/Project Container --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="h-[75vh] md:h-[calc(100vh-12rem)] overflow-y-auto hide-scrollbar p-4 rounded-lg neon-glow bg-gray-900/50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-xl neon-text mb-4 text-center"&gt;:: LEARNING MATRIX ::&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="module-list" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Modules and Projects will be rendered here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- RIGHT MAIN CONTENT: Terminal &amp; Lesson View --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="md:col-span-2 space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Immersive Terminal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="h-[40vh] md:h-[50vh] flex flex-col rounded-lg neon-glow bg-gray-900/70"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="p-2 border-b border-neon-color bg-gray-800/50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="neon-text text-lg"&gt;SYSTEM-SHELL // [PROTOCOL_EXECUTION]&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="terminal-output" class="flex-grow p-3 text-xs md:text-sm text-lime-400 overflow-y-auto hide-scrollbar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Welcome, Cypher. Initiating Satna Core...&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Type 'HELP' for command protocols.&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>-------------------------------------------------&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&amp;gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="h-10 flex border-t border-neon-color"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="p-2 neon-text text-sm"&gt;&amp;gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" id="terminal-input" class="terminal-input text-sm md:text-base flex-grow" onkeydown="handleTerminalInput(event)" autofocus&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Lesson/Hypothesis Viewer --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-4 rounded-lg neon-glow bg-gray-900/50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-2xl neon-text mb-3 border-b pb-2 border-gray-700" id="lesson-title"&gt;Protocol Not Selected (Select Module on Left)&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="lesson-content-area"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h3 class="text-lg neon-text"&gt;OBJECTIVE:&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p id="lesson-objective" class="text-sm text-gray-400"&gt;Initialize core system interface.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h3 class="text-lg neon-text"&gt;LESSON / DATA INJECTION:&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p id="lesson-description" class="text-sm text-white"&gt;Select a module to view its corresponding data stream and learning objectives. Execute code via the terminal above.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h3 class="text-lg neon-text"&gt;HYPOTHESIS (Your Log):&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;textarea id="lesson-hypothesis" rows="4" class="w-full p-2 rounded bg-gray-800 border border-gray-700 focus:border-neon-color text-white text-sm" placeholder="Log your key takeaways or solution attempts here (Simulated Progress)."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button id="complete-module-btn" onclick="completeModule()" class="p-2 rounded neon-glow bg-magenta-800/20 hover:bg-magenta-700/30 text-white transition-colors duration-200 text-sm hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="neon-text"&gt;:: MODULE COMPLETE // COMMIT LOG ::&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Global data and state variables</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const TOTAL_UNITS = 60;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let unitsCompleted = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let selectedModule = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let terminalHistory = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Data Definitions (50 Modules + 10 Projects) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const modules = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// BEGINNER (20)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B01', title: 'Data Stream Protocols (Variables)', level: 'Beginner', objective: 'Comprehend variable declaration and basic data types.', description: 'Initiate core data structures for data manipulation.', content: 'Variables are containers for storing data values. Use `data_type var_name = value`. Example: `x = 10; alias = "Cypher";`', question: 'How would you declare an integer variable named `port` with value 8080?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B02', title: 'Conditional Logic Gates (If/Else)', level: 'Beginner', objective: 'Implement simple branching logic.', description: 'Control flow based on system state parameters.', content: 'The `if` statement executes code only if a condition is true. `if is_online: print("Active"); else: print("Offline");`', question: 'Write a condition to print "Warning" if a variable `temp` is greater than 90.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B03', title: 'Looping Data Cycles (For Loops)', level: 'Beginner', objective: 'Automate repetitive tasks over sequences.', description: 'Iterate through data packets or indices repeatedly.', content: 'The `for` loop iterates over a sequence (like a list or range). `for i in range(5): print(i)`', question: 'How do you loop 3 times, logging the cycle number?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B04', title: 'Data Structures: Array (Lists)', level: 'Beginner', objective: 'Store ordered, mutable collections of data.', description: 'Manage sequences of data elements (e.g., sensor readings).', content: 'Python lists are ordered and changeable collections. `my_list = [10, "data", 3.14]`', question: 'How do you add the value `1337` to the end of a list named `log_files`?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B05', title: 'Function Hashing (Defining Functions)', level: 'Beginner', objective: 'Create reusable blocks of code (functions).', description: 'Modularize code for efficiency and readability.', content: 'Define functions using the `def` keyword. `def core_check(param): return param * 2`', question: 'Define a function named `ping` that takes no arguments and prints "OK".', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B06', title: 'Basic I/O Protocols (Input/Output)', level: 'Beginner', objective: 'Handle user input and print results.', description: 'Establish communication channels with the user interface.', content: 'Use `input()` to get user data and `print()` to display it.', question: 'Capture user input into a variable called `alias`.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B07', title: 'Boolean States and Operators', level: 'Beginner', objective: 'Work with True/False values and logical operators.', description: 'Perform logical checks for complex decision-making.', content: 'Operators like `and`, `or`, and `not` combine boolean values.', question: 'What is the result of `(True and False) or True`?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B08', title: 'String Manipulation', level: 'Beginner', objective: 'Process and format text data (strings).', description: 'Analyze and modify text messages and logging entries.', content: 'Strings are sequences of characters. Use methods like `.upper()`, `.lower()`, and slicing.', question: 'How do you convert the string "error" to uppercase?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B09', title: 'Data Structures: Mappings (Dictionaries)', level: 'Beginner', objective: 'Store key-value pairs for configuration.', description: 'Create indexed data structures for quick lookups.', content: 'Dictionaries are unordered collections of key-value pairs. `config = {"port": 80, "status": "online"}`', question: 'Access the value for the key `"port"` in the `config` dictionary.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B10', title: 'While Loop Data Throttling', level: 'Beginner', objective: 'Create loops that run based on a condition.', description: 'Run processes continuously until a specific condition is met.', content: 'The `while` loop runs as long as the condition is true. `count = 0; while count &lt; 3: count += 1`', question: 'Use a `while` loop to print numbers 5 down to 1.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B11', title: 'Error Handling: Try/Except I', level: 'Beginner', objective: 'Implement basic error prevention.', description: 'Safely execute code that might fail (e.g., division by zero).', content: 'The `try...except` block handles runtime errors gracefully.', question: 'Wrap a division operation in a `try/except` block to catch a `ZeroDivisionError`.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B12', title: 'List Methods and Operations', level: 'Beginner', objective: 'Master built-in list functionalities.', description: 'Utilize list operations like sorting, reversing, and removing elements.', content: 'Common methods: `.append()`, `.pop()`, `.sort()`.', question: 'Remove the last element from a list called `queue`.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B13', title: 'Tuples (Immutable Data Locks)', level: 'Beginner', objective: 'Understand ordered, unchangeable data collections.', description: 'Use tuples for fixed data sets, such as coordinates or configuration keys.', content: 'Tuples are like lists, but cannot be modified after creation. `coords = (10, 20)`', question: 'Create a tuple containing the colors "Red" and "Blue".', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B14', title: 'Sets (Unique Data Pools)', level: 'Beginner', objective: 'Manage unordered collections of unique elements.', description: 'Filter out duplicate data packets efficiently.', content: 'Sets automatically discard duplicates. `{1, 2, 3, 2}` becomes `{1, 2, 3}`.', question: 'How do you create a set from a list that might have duplicates?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B15', title: 'File System Access (Read Mode)', level: 'Beginner', objective: 'Open and read data from text files.', description: 'Access system logs or configuration data from storage.', content: 'Use `with open("data.txt", "r") as f: data = f.read()`', question: 'Write the command to open a file named `log.txt` for reading.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B16', title: 'File System Access (Write Mode)', level: 'Beginner', objective: 'Write data to new or existing files.', description: 'Save processed data or new configuration settings.', content: 'Use `"w"` for writing (overwrites) or `"a"` for appending.', question: 'Write the line to append the text "SESSION_END" to a file named `report.log`.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B17', title: 'Module Import Protocol', level: 'Beginner', objective: 'Use external libraries and modules.', description: 'Extend core functionality with external code (e.g., `math`).', content: 'Use `import math` or `from math import sqrt`.', question: 'Import the `random` module and call its function to get a random integer.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B18', title: 'Formatted Output (F-Strings)', level: 'Beginner', objective: 'Display variables cleanly within strings.', description: 'Generate structured log messages with dynamic data.', content: 'F-strings allow embedding expressions. `f"Value is {x * 2}"`', question: 'Format a message showing `user` and `score` using an f-string.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B19', title: 'Comparison Operators', level: 'Beginner', objective: 'Evaluate equality and inequality.', description: 'Compare data streams to check for deviations or matches.', content: 'Operators: `==` (equal), `!=` (not equal), `&lt;` (less than).', question: 'Check if variable `a` is not equal to variable `b`.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'B20', title: 'Type Casting and Conversion', level: 'Beginner', objective: 'Convert data between types (e.g., string to int).', description: 'Ensure data streams are in the correct format for processing.', content: 'Functions: `int()`, `str()`, `float()`. Example: `int("10")`', question: 'Convert the string variable `rate` into an integer.', completed: false },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// INTERMEDIATE (20)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I01', title: 'List Comprehensions', level: 'Intermediate', objective: 'Create lists concisely using a single line.', description: 'Generate data sets faster and more pythonically.', content: '`[x * 2 for x in my_list if x &gt; 5]`', question: 'Use a comprehension to create a list of squares for numbers 0 through 4.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I02', title: 'Lambda Functions (Anonymous)', level: 'Intermediate', objective: 'Define small, single-expression functions.', description: 'Use quick inline functions for tasks like sorting keys.', content: '`add = lambda x, y: x + y`', question: 'Write a lambda function that returns its input cubed.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I03', title: 'Higher-Order Functions (Map)', level: 'Intermediate', objective: 'Apply a function to every item in an iterable.', description: 'Process entire data streams uniformly.', content: '`list(map(str.upper, ["a", "b"]))`', question: 'Use `map` to double every number in a list called `data_points`.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I04', title: 'Higher-Order Functions (Filter)', level: 'Intermediate', objective: 'Extract items that satisfy a condition.', description: 'Sift data streams based on critical parameters.', content: '`list(filter(lambda x: x &gt; 0, numbers))`', question: 'Use `filter` to keep only the even numbers from a list `nums`.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I05', title: 'Error Handling: Catching Multiple Errors', level: 'Intermediate', objective: 'Refine error handling for specific failure types.', description: 'Differentiate between various system failures (e.g., `IOError`, `KeyError`).', content: '`except (TypeError, ValueError) as e: print(e)`', question: 'Write a block to catch both `TypeError` and `IndexError`.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I06', title: 'Function Arguments: *args and **kwargs', level: 'Intermediate', objective: 'Handle an arbitrary number of arguments.', description: 'Design flexible functions for varying data inputs.', content: '`def log_data(*args, **kwargs): ...`', question: 'Define a function that accepts any number of positional arguments and prints them.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I07', title: 'Object-Oriented Programming (Classes I)', level: 'Intermediate', objective: 'Define custom data types (classes) and instances.', description: 'Model real-world (or cyber-world) entities and their properties.', content: '`class Drone: def __init__(self, name): self.name = name`', question: 'Define a class `Agent` with an initializer that sets the `alias` property.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I08', title: 'Object-Oriented Programming (Methods)', level: 'Intermediate', objective: 'Add behavior (methods) to custom classes.', description: 'Define the actions an object can perform.', content: 'Methods are functions inside a class. They always take `self` as the first argument.', question: 'Add a method `report_status` to the `Agent` class that prints "Active".', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I09', title: 'Decorators (Simple Use)', level: 'Intermediate', objective: 'Modify function behavior without changing code.', description: 'Add logging or authentication wrappers to existing functions.', content: '`@log_start def execute(): ...`', question: 'Explain what the `@` symbol signifies before a function definition.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I10', title: 'Generators and Yield', level: 'Intermediate', objective: 'Create iterators that generate values on demand (memory efficient).', description: 'Process infinite data streams without loading everything into memory.', content: 'Use `yield` instead of `return` in a function to make it a generator.', question: 'Write a generator function that yields the squares of numbers from 1 to 5.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I11', title: 'Working with JSON Data', level: 'Intermediate', objective: 'Serialize and deserialize JSON data structures.', description: 'Handle data exchange with external servers (APIs).', content: 'Use the `json` module: `json.dumps(dict)` and `json.loads(str)`', question: 'Parse the JSON string `\'{"code": 200}\'` into a Python dictionary.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I12', title: 'Custom Sorting with `key`', level: 'Intermediate', objective: 'Sort complex data structures based on specific attributes.', description: 'Organize objects (e.g., user profiles) by name or ID.', content: '`sorted_list = sorted(data, key=lambda x: x["score"])`', question: 'Sort a list of dictionaries by the value of their `priority` key.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I13', title: 'Context Managers (With Statement)', level: 'Intermediate', objective: 'Automate setup and teardown tasks (e.g., closing files).', description: 'Ensure resources are always released, even if errors occur.', content: 'The `with` statement guarantees cleanup. Used primarily for file handling.', question: 'What resource does the `with open(...)` statement automatically handle for you?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I14', title: 'DateTime Manipulation', level: 'Intermediate', objective: 'Work with timestamps and time intervals.', description: 'Log event times and calculate execution duration.', content: 'Use the `datetime` module. `datetime.now()`', question: 'How do you get the current date and time using Python?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I15', title: 'Set Operations (Union, Intersection)', level: 'Intermediate', objective: 'Perform mathematical set operations on data.', description: 'Find common data points or exclusive data entries.', content: 'Operators: `|` (union), `&amp;` (intersection), `-` (difference).', question: 'Find all elements present in both set A and set B.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I16', title: 'Data Structures: Deque (Collections)', level: 'Intermediate', objective: 'Use double-ended queues for efficient appends/pops.', description: 'Optimize queuing systems where items are added/removed from both ends.', content: '`from collections import deque`. Allows O(1) appends and pops from either end.', question: 'How do you append an element to the left side of a `deque`?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I17', title: 'Virtual Environments', level: 'Intermediate', objective: 'Isolate project dependencies.', description: 'Maintain clean, reproducible coding environments.', content: 'Tools like `venv` or `conda` create isolated installations.', question: 'What command is typically used to activate a virtual environment?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I18', title: 'Pathlib Module', level: 'Intermediate', objective: 'Handle file system paths in an object-oriented way.', description: 'Build platform-independent file paths easily.', content: '`from pathlib import Path; p = Path("data") / "config.ini"`', question: 'Use `pathlib` to check if a file named `settings.yaml` exists.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I19', title: 'Ternary Operators (Conditional Expressions)', level: 'Intermediate', objective: 'Write single-line `if/else` statements.', description: 'Simplify assignment based on a condition.', content: '`status = "Online" if is_connected else "Offline"`', question: 'Assign the value 10 to `y` if `x` is greater than 5, otherwise assign 0.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'I20', title: 'String Formatting: `.format()`', level: 'Intermediate', objective: 'Use advanced string substitution techniques.', description: 'Format strings with positional or keyword arguments.', content: '`"User {0} logged in at {1}".format(name, time)`', question: 'Use `.format()` to insert `count=5` and `name="file"` into a string.', completed: false },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// ADVANCED (10)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'A01', title: 'Inheritance and Polymorphism', level: 'Advanced', objective: 'Create class hierarchies for code reuse.', description: 'Model complex relationships between system components.', content: 'A child class inherits attributes/methods from a parent class. Polymorphism allows methods to be redefined.', question: 'Define a child class `Hacker` that inherits from the parent class `Agent`.', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'A02', title: 'Abstract Base Classes (ABCs)', level: 'Advanced', objective: 'Define mandatory methods for subclasses.', description: 'Enforce protocol standards across all derived system modules.', content: 'Use `abc` module to force implementation of certain methods.', question: 'What is the purpose of the `@abstractmethod` decorator?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'A03', title: 'Multithreading and Concurrency I', level: 'Advanced', objective: 'Run tasks simultaneously to improve performance.', description: 'Handle multiple data inputs or processes concurrently (I/O-bound tasks).', content: 'Use the `threading` module to run functions in parallel threads.', question: 'Describe the main limitation of Python threading (The GIL).', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'A04', title: 'Asynchronous Programming (Async/Await)', level: 'Advanced', objective: 'Handle non-blocking I/O operations efficiently.', description: 'Manage thousands of concurrent network connections (non-blocking I/O).', content: 'Requires `asyncio` module and the `async` and `await` keywords.', question: 'What Python keyword must a function use to be an awaitable coroutine?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'A05', title: 'Custom Context Managers', level: 'Advanced', objective: 'Define custom objects usable with the `with` statement.', description: 'Automate complex connection and disconnection protocols.', content: 'Requires implementing `__enter__` and `__exit__` methods.', question: 'What is the return value of the `__enter__` method?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'A06', title: 'Metaclasses', level: 'Advanced', objective: 'Define *how* classes are created.', description: 'Implement complex system-wide architectural rules at the class definition level.', content: 'Metaclasses are the "class of a class." Advanced topic for framework building.', question: 'If `A` is a class, what object is `type(A)`?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'A07', title: 'Descriptors', level: 'Advanced', objective: 'Define how attribute access works.', description: 'Create properties (like `@property`) with complex logic for get, set, and delete.', content: 'Requires implementing `__get__`, `__set__`, and `__delete__` methods.', question: 'In what context are descriptors primarily used?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'A08', title: 'C-Extension Integration (Concept)', level: 'Advanced', objective: 'Interface Python with C/C++ code for speed.', description: 'Accelerate critical numerical or cryptographic operations.', content: 'Modules like `ctypes` or `Cython` are used to bridge Python and C.', question: 'Why is integrating C code beneficial for Python performance?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'A09', title: 'Memory Management and Garbage Collection', level: 'Advanced', objective: 'Understand how Python handles memory allocation and deallocation.', description: 'Debug memory leaks and optimize large data pipeline performance.', content: 'Python uses reference counting and a cyclic garbage collector.', question: 'What is "reference counting" in Python?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'A10', title: 'The `__call__` Method (Callable Objects)', level: 'Advanced', objective: 'Make instances of a class callable like a function.', description: 'Design objects that act as configurable functions or proxies.', content: 'Implementing `__call__` allows `instance()` syntax.', question: 'What does a class need to implement to be called directly?', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const projects = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'P01', title: 'Build a Neo-Tokyo Traffic Monitor', description: 'Design a command-line simulation to track virtual vehicle flows in a 3D grid, logging anomalies to the terminal.', status: 'Pending' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'P02', title: 'Hack a Secure Datapad (Password Cracker)', description: 'Create a brute-force or dictionary attack simulation against a mocked, salted password hash.', status: 'Pending' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'P03', title: 'Automated Cipher Intercept (Caesar/Vigenere)', description: 'Develop a script to encode and decode messages using classic ciphers.', status: 'Pending' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'P04', title: 'Drone Fleet Pathfinding (A* Algorithm)', description: 'Implement a basic pathfinding algorithm to navigate a drone through an urban maze (2D grid).', status: 'Pending' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'P05', title: 'Augmented Reality Filter Engine (Pillow/Image Manipulation)', description: 'Use image processing concepts to apply simple filters (e.g., thermal, monochrome) to input image data.', status: 'Pending' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'P06', title: 'Decentralized Data Ledger (Basic Blockchain)', description: 'Simulate a simple chain of blocks with basic hash verification (no cryptocurrency involved).', status: 'Pending' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'P07', title: 'Corporate Spy Data Scraper (Requests/BeautifulSoup)', description: 'Write a tool to "scrape" simulated product names and prices from a mocked HTML structure.', status: 'Pending' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'P08', title: 'AI Assistant Core (Basic Chatbot)', description: 'Build a simple rule-based chatbot using dictionaries and conditional logic to respond to user questions.', status: 'Pending' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'P09', title: 'Shadow Runner Game Engine (Pygame Concept)', description: 'Design the core loop and input handler for a simple text-based endless runner game.', status: 'Pending' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'P10', title: 'Cyber-Economy Transaction Validator', description: 'Use OOP principles to model transactions and accounts, validating transfers between them.', status: 'Pending' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Core Application Logic ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderModuleList();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Start the welcome message in the terminal</p>
+<p class="p1"><span class="Apple-converted-space">            </span>printToTerminal("Welcome, Cypher. Initiating Satna Core...", 'lime');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>printToTerminal("Type 'HELP' for command protocols.", 'cyan');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateProgress(); // Initial progress check</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Screen Management ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showScreen(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('login-screen').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('loading-screen').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('dashboard').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(id).classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(id).classList.remove('opacity-0');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(id).classList.add('opacity-100');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function simulateLogin() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const username = document.getElementById('username').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (username.length &lt; 3) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Simple validation feedback</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('login-btn').innerHTML = '&lt;span class="text-red-500"&gt;ACCESS DENIED :: INVALID ID&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; document.getElementById('login-btn').innerHTML = '&lt;span class="neon-text"&gt;HACK_INITIATE // ACCESS_GRID&lt;/span&gt;', 1000);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Start loading sequence</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showScreen('loading-screen');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startBootSequence();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function startBootSequence() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const bootLog = document.getElementById('boot-log');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const loadingBar = document.getElementById('loading-bar');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const loadingText = document.getElementById('loading-text');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const bootMessages = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'// Starting Core Protocol Sequence...',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'[00:01:05] Initializing Neural Link Interface...',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'[00:01:12] Securing T-Node Connection: OK',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'[00:01:18] Loading Data Matrix: Modules/Projects/60...',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'[00:01:25] Establishing Quantum-Resistant Encryption: Success',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'[00:01:33] Analyzing User Profile: ' + document.getElementById('username').value.trim() + '...',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'[00:01:40] Injecting Python Shell v3.11: Ready',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'[00:01:47] Finalizing System Check: No Anomalies Detected.',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'[00:01:55] ACCESS GRANTED. Welcome to SATNA.',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let messageIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let barWidth = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const interval = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (messageIndex &lt; bootMessages.length) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>bootLog.innerHTML += bootMessages[messageIndex] + '\n';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>bootLog.scrollTop = bootLog.scrollHeight; // Auto-scroll</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>messageIndex++;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>barWidth += (100 / bootMessages.length);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>loadingBar.style.width = barWidth + '%';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>loadingText.textContent = `System Status: Processing (${Math.floor(barWidth)}%)`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>clearInterval(interval);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>loadingText.textContent = 'System Status: PROTOCOL COMPLETE. Entering Grid...';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setTimeout(() =&gt; showScreen('dashboard'), 1000);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 500);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Terminal Logic ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const terminalOutput = document.getElementById('terminal-output');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const terminalInput = document.getElementById('terminal-input');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function printToTerminal(text, colorClass = 'text-lime-400') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const line = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>line.className = colorClass;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>line.textContent = text;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>terminalOutput.appendChild(line);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>terminalOutput.scrollTop = terminalOutput.scrollHeight; // Scroll to bottom</p>
+<p class="p1"><span class="Apple-converted-space">            </span>terminalHistory.push(text);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function handleTerminalInput(event) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (event.key === 'Enter') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const command = terminalInput.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>terminalInput.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>printToTerminal('&gt; ' + command, 'text-white'); // Echo command</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>processCommand(command);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function processCommand(command) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [cmd, ...args] = command.toUpperCase().split(/\s+/);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (cmd === 'HELP') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>printToTerminal('Available Commands:', 'cyan');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>printToTerminal('<span class="Apple-converted-space">  </span>SELECT [ID] - Load module details (e.g., SELECT B01)', 'cyan');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>printToTerminal('<span class="Apple-converted-space">  </span>RUN - Simulate code execution for the selected module.', 'cyan');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>printToTerminal('<span class="Apple-converted-space">  </span>CLEAR - Clear the terminal output.', 'cyan');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>printToTerminal('<span class="Apple-converted-space">  </span>STATUS - Show overall progress.', 'cyan');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (cmd === 'CLEAR') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>terminalOutput.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>terminalHistory = [];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>printToTerminal('Terminal output purged.', 'yellow');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (cmd === 'STATUS') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>printToTerminal(`System Progress: ${unitsCompleted}/${TOTAL_UNITS} units completed.`, 'yellow');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>printToTerminal(`Current Module: ${selectedModule ? selectedModule.title : 'None Selected'}`, 'yellow');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (cmd === 'SELECT') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const id = args[0];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (id) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>selectModule(id);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>printToTerminal('Error: SELECT requires a module ID (e.g., B01, I10, P05).', 'red');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (cmd === 'RUN') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (selectedModule) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>printToTerminal(`Executing simulation for: ${selectedModule.title}`, 'lime');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>printToTerminal(`&gt; ${selectedModule.question}`, 'white');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>printToTerminal(`[SIMULATION]: Accessing Python Shell... Result: Data stream confirmed. Objective met.`, 'green');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>printToTerminal('Error: No module selected. Use SELECT [ID] first.', 'red');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>printToTerminal(`Error: Command not recognized: ${command}. Type 'HELP'.`, 'red');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Module Rendering and Selection ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderModuleList() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const moduleListEl = document.getElementById('module-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>moduleListEl.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const renderSection = (title, items) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>moduleListEl.innerHTML += `&lt;h3 class="text-lg neon-text mt-4 mb-2 border-b border-gray-800"&gt;${title} [${items.length} units]&lt;/h3&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>items.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const statusClass = item.completed ? 'bg-green-800/20' : (item.status === 'Complete' ? 'bg-green-800/20' : (item.level ? 'bg-cyan-800/20' : 'bg-magenta-800/20'));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const statusText = item.completed ? ':: COMPLETE' : (item.status === 'Complete' ? ':: COMPLETE' : (item.level ? ':: PENDING' : ':: PROJECT'));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>moduleListEl.innerHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="p-3 rounded neon-glow cursor-pointer ${statusClass} hover:bg-gray-700/50 transition-colors duration-150 text-sm" onclick="selectModule('${item.id}')" data-id="${item.id}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-bold"&gt;${item.id}&lt;/span&gt; - ${item.title}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="float-right text-xs ${item.completed || item.status === 'Complete' ? 'text-green-400' : 'text-yellow-400'}"&gt;${statusText}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const beginnerModules = modules.filter(m =&gt; m.level === 'Beginner');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const intermediateModules = modules.filter(m =&gt; m.level === 'Intermediate');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const advancedModules = modules.filter(m =&gt; m.level === 'Advanced');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderSection('MODULES // INITIATE', beginnerModules);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderSection('MODULES // ADVANCED STREAM', intermediateModules);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderSection('MODULES // NEURAL OVERLOAD', advancedModules);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderSection('PROJECTS // CYBER-OPS', projects);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function selectModule(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const unit = modules.find(m =&gt; m.id === id) || projects.find(p =&gt; p.id === id);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!unit) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>printToTerminal(`Error: Module/Project ID ${id} not found.`, 'red');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedModule = unit;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>printToTerminal(`Module selected: ${unit.id} - ${unit.title}`, 'green');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update Lesson View</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('lesson-title').textContent = `${unit.id}: ${unit.title}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('lesson-objective').textContent = unit.objective || 'Not Applicable (Project)';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let descriptionHTML = `&lt;p&gt;${unit.description}&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (unit.content) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>descriptionHTML += `&lt;h4 class="mt-3 text-white"&gt;CORE CONTENT:&lt;/h4&gt;&lt;pre class="bg-gray-800 p-2 rounded text-xs mt-1 border border-gray-700"&gt;${unit.content}\n\nQUESTION: ${unit.question}&lt;/pre&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('complete-module-btn').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('lesson-hypothesis').placeholder = 'Log your key takeaways or solution attempts here...';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// FIX: Set button text for modules</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('complete-module-btn').innerHTML = '&lt;span class="neon-text"&gt;:: MODULE COMPLETE // COMMIT LOG ::&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Project Content</p>
+<p class="p1"><span class="Apple-converted-space">                </span>descriptionHTML += `&lt;h4 class="mt-3 text-white"&gt;PROJECT BRIEF:&lt;/h4&gt;&lt;p class="mt-1"&gt;${unit.description}&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// FIX: Show complete button for projects as well</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('complete-module-btn').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('lesson-hypothesis').placeholder = 'Log your plan, architecture, or simulated results here...';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// FIX: Set button text for projects</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('complete-module-btn').innerHTML = '&lt;span class="neon-text"&gt;:: PROJECT COMPLETE // COMMIT LOG ::&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('lesson-description').innerHTML = descriptionHTML;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Load saved hypothesis if available (simulated)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('lesson-hypothesis').value = localStorage.getItem(`hypo-${unit.id}`) || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function completeModule() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!selectedModule || selectedModule.completed || selectedModule.status === 'Complete') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>printToTerminal('Unit already marked complete or no unit selected.', 'yellow');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Save hypothesis</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const hypothesis = document.getElementById('lesson-hypothesis').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>localStorage.setItem(`hypo-${selectedModule.id}`, hypothesis);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Mark unit as complete</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedModule.completed = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// If it's a project, mark status as complete too</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!selectedModule.level) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const projectIndex = projects.findIndex(p =&gt; p.id === selectedModule.id);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (projectIndex !== -1) projects[projectIndex].status = 'Complete';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// FIX: Removed redundant 'unitsCompleted++'.<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// updateProgress() handles the full recount from the source arrays.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateProgress();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderModuleList(); // Re-render to update status colors</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>printToTerminal(`:: PROTOCOL ${selectedModule.id} COMPLETE :: Logged to User Profile.`, 'magenta');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('complete-module-btn').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateProgress() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update total count</p>
+<p class="p1"><span class="Apple-converted-space">            </span>unitsCompleted = modules.filter(m =&gt; m.completed).length + projects.filter(p =&gt; p.status === 'Complete').length;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Calculate percentage</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const percentage = (unitsCompleted / TOTAL_UNITS) * 100;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const percentageClamped = Math.min(100, Math.max(0, percentage)); // Ensure between 0 and 100</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update Dashboard Progress Bar</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('progress-bar-main').style.width = `${percentageClamped}%`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('progress-text').textContent = `${unitsCompleted}/${TOTAL_UNITS} Units Completed (${Math.floor(percentageClamped)}%)`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+<p class="p2"><br></p>
+</body>
+</html>
